@@ -48,6 +48,15 @@ muqarin does the folding and the renaming before it compares anything.
 
 Everything is lowercased afterwards, so `Hello` and `hello` are one token.
 
+## The app
+
+![The comparison screen](screenshots/home.png)
+
+- Two modes: Arabic text, and code
+- Drop files in or paste text; each document shows its token count
+- `جرّب بمثال` loads four ready submissions, so the page can be tried before anything is uploaded
+- Results are ranked by containment. Pairs above the threshold get a card with the passages they share, and the clean pairs collapse into a single line so the one that matters is not buried
+
 ## Code mode
 
 ![Comparing three Python submissions](screenshots/code.png)
