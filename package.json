@@ -1,0 +1,15 @@
+{
+  "name": "muqarin",
+  "version": "1.0.0",
+  "description": "كاشف التشابه في النصوص العربية والكود، بيشتغل على جهازك",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "test:py": "python3 -m unittest discover -s server/tests",
+    "serve": "python3 -m http.server 8100"
+  },
+  "keywords": ["arabic", "plagiarism", "similarity", "winnowing", "education"],
+  "author": "Hassan El-Tahan",
+  "license": "MIT"
+}

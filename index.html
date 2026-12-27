@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1014">
+<meta name="description" content="كاشف التشابه في النصوص العربية والكود، كله على جهازك">
+<title>مقارن: كاشف التشابه</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="identity">
+      <img class="logo" src="./icon.svg" alt="">
+      <div>
+        <h1>مقارن</h1>
+        <p>مين نسخ من مين، في نص عربي أو كود</p>
+      </div>
+    </div>
+    <div class="status" id="status">جاهز</div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab active" id="tabText">نصوص عربية</button>
+    <button class="tab" id="tabCode">كود</button>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>التسليمات</h2>
+      <span id="count">0 ملف</span>
+    </div>
+    <div class="adder">
+      <input type="file" id="files" multiple hidden>
+      <button class="ghost" id="pick">ضيف ملفات</button>
+      <button class="ghost" id="sample">جرّب بمثال</button>
+      <button class="ghost danger" id="clear">فضّي</button>
+    </div>
+    <textarea id="paste" rows="4" placeholder="أو الصق نص هنا واضغط إضافة"></textarea>
+    <button class="ghost" id="addPaste">أضف النص</button>
+    <div id="documents"></div>
+  </section>
+
+  <button class="primary" id="run" disabled>قارن التسليمات</button>
+
+  <section id="results" hidden>
+    <div class="panel-head"><h2>النتيجة</h2><span id="pairCount"></span></div>
+    <div id="pairs"></div>
+  </section>
+
+  <section class="notes">
+    <h2>إزاي بيحسب التشابه</h2>
+    <ul>
+      <li>النص العربي بيتطبع قبل أي مقارنة: التشكيل والتطويل بيتشالوا، والألف والهمزة والتاء المربوطة والياء بيتوحدوا، والأرقام العربي بتتحول.</li>
+      <li>بعدها النص بيتقسم لمقاطع من ٣ كلمات، وكل مقطع بياخد بصمة رقم، وبنحتفظ بجزء صغير منها بطريقة مضمونة إن أي نسخ هيظهر.</li>
+      <li>الكود بيتشال منه التعليقات، والسلاسل النصية والأرقام بتتوحد، وأسماء المتغيرات بتتبدل بترتيب ظهورها، عشان نسخ الكود بتغيير الأسماء يبان برضه.</li>
+      <li>النسبة هي «قد إيه من الملف الأصغر موجود في التاني»، وده بيكشف النسخ حتى لو حد ضاف كلام كتير حواليه.</li>
+    </ul>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
